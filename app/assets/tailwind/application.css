@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+/* Import Yellowtail and ensure hero title uses it */
+@import url('https://fonts.googleapis.com/css2?family=Yellowtail&display=swap');
+
+/* hero title styling */
+#hero-card h1.hero-title, #hero-section h1.hero-title { font-family: 'Yellowtail', cursive !important; color: #ffffff !important; }

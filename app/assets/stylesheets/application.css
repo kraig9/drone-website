@@ -9,6 +9,9 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+/* Import Yellowtail from Google Fonts for the homepage title */
+@import url('https://fonts.googleapis.com/css2?family=Yellowtail&display=swap');
+
 /* Hero overlay styles toggled when the card is pinned */
 #hero-card.pinned {
 	position: fixed;
@@ -69,3 +72,6 @@
 
 /* default: let the video show through */
 #hero-card { background: transparent; }
+
+/* Use Yellowtail for the hero title and make it white for contrast (higher specificity) */
+#hero-card h1.hero-title, #hero-section h1.hero-title { font-family: 'Yellowtail', cursive !important; color: #ffffff !important; }
