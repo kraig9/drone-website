@@ -20,7 +20,20 @@
       <tr class="border-t">
         <td class="px-4 py-2"><%= item.id %></td>
         <td class="px-4 py-2"><%= item.title %></td>
-        <td class="px-4 py-2"><% if item.image_filename.present? %><%= item.image_filename %><% else %>—<% end %></td>
+        <td class="px-4 py-2">
+          <% if item.media.attached? %>
+            <% main = item.media.first %>
+            <% if main.image? %>
+              <%= link_to admin_portfolio_item_path(item) do %>
+                <img src="<%= url_for(main) %>" alt="<%= item.title %>" class="w-16 h-16 object-cover rounded" />
+              <% end %>
+            <% else %>
+              <%= link_to 'View media', admin_portfolio_item_path(item), class: 'text-sm text-blue-600' %>
+            <% end %>
+          <% else %>
+            <%= link_to 'Upload', edit_admin_portfolio_item_path(item), class: 'text-sm text-yellow-600' %>
+          <% end %>
+        </td>
         <td class="px-4 py-2"><%= item.position %></td>
         <td class="px-4 py-2"><%= item.featured? ? 'Yes' : 'No' %></td>
         <td class="px-4 py-2">

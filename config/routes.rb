@@ -14,7 +14,8 @@ Rails.application.routes.draw do
   get "portfolio" => "portfolio#index", as: :portfolio
   
   namespace :admin do
-    resources :contacts, only: [:index, :show, :destroy]
+  root to: 'home#index'
+  resources :contacts, only: [:index, :show, :destroy]
   resources :portfolio_items
   end
 

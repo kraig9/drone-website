@@ -9,14 +9,12 @@
             <% if item.media.attached? %>
               <% main = item.media.first %>
               <% if main.image? %>
-                <%= image_tag main.variant(resize_to_fill: [600, 600]), alt: (item.alt.presence || item.title), class: 'w-full h-full object-cover' %>
+                <img src="<%= url_for(main) %>" alt="<%= item.alt.presence || item.title %>" class="w-full h-full object-cover" />
               <% else %>
                 <video class="w-full h-full object-cover" muted playsinline loop>
                   <source src="<%= url_for(main) %>" type="video/mp4">
                 </video>
               <% end %>
-            <% elsif item.image_filename.present? && File.exist?(Rails.root.join('public', 'portfolio_images', item.image_filename)) %>
-              <%= image_tag "/portfolio_images/#{item.image_filename}", alt: (item.alt.presence || item.title), class: 'w-full h-full object-cover' %>
             <% else %>
               <div class="w-full h-full flex items-center justify-center text-gray-500">Image missing</div>
             <% end %>

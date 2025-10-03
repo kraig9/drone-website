@@ -51,7 +51,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_03_222622) do
   create_table "portfolio_items", force: :cascade do |t|
     t.string "title", null: false
     t.text "description"
-    t.string "image_filename"
     t.string "alt"
     t.string "external_url"
     t.integer "position", default: 0, null: false
