@@ -21,6 +21,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap">
 
   <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <!-- Immediate override to ensure hero title uses Yellowtail and white color -->
+  <style>
+    #hero-card h1.hero-title, #hero-section h1.hero-title { font-family: 'Yellowtail', cursive !important; color: #ffffff !important; }
+  </style>
   </head>
 
   <body>
