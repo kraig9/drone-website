@@ -1,0 +1,21 @@
+# Example cloudflared config for a temporary test tunnel
+# This file is intentionally generic. Follow Cloudflare docs to create a named tunnel and
+# place the tunnel credentials JSON at ~/.cloudflared/<TUNNEL_ID>.json or adjust the
+# --credentials-file flag in the script.
+
+# If you run `cloudflared tunnel login` it will create a cert.pem for your account.
+# Use `cloudflared tunnel create <NAME>` to create a tunnel and note the Tunnel ID.
+# Replace <TUNNEL_NAME> with your tunnel name and <TUNNEL_ID> with the ID.
+
+tunnel: <TUNNEL_ID>
+credentials-file: ~/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: dev.example.com
+    service: http://localhost:3001
+  - service: http_status:404
+
+# Optional: metrics and logging
+logfile: /tmp/cloudflared.dev.log
+loglevel: info
+metrics: 127.0.0.1:2000

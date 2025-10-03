@@ -9,3 +9,4 @@ storage/development.sqlite3-wal
 /log/
 /tmp/
 /db/*.sqlite3
+public/videos

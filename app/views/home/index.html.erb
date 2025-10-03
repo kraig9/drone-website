@@ -1,11 +1,73 @@
-<div class="min-h-screen bg-gradient-to-br from-blue-100 to-teal-200 flex flex-col items-center justify-center">
-	<div class="bg-white bg-opacity-80 rounded-xl shadow-lg p-8 max-w-xl text-center">
-		<h1 class="text-4xl font-extrabold text-teal-700 mb-4">Lowcountry Drone Photography</h1>
-		<p class="text-lg text-gray-700 mb-6">Showcasing professional drone photography, videography, and aerial solutions for the Lowcountry region.</p>
-		<img src="/dji_fly_20250928_191658_0434_1759103042791_timed.jpg" alt="Showcase Drone Photo" class="mx-auto w-full max-w-lg rounded-xl shadow-lg mb-6" />
-		<img src="/icon.png" alt="Drone" class="mx-auto w-32 h-32 mb-4 rounded-full shadow-md" />
-		<a href="#contact" class="inline-block px-6 py-3 bg-teal-600 text-white font-semibold rounded-lg shadow hover:bg-teal-700 transition">Contact Us</a>
+<div class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+	<%# Render a background video if files exist in public/, otherwise render a full-bleed poster image %>
+	<% webm_preferred = Rails.root.join('public', 'videos', 'background.webm') %>
+	<% mp4_preferred  = Rails.root.join('public', 'videos', 'background.mp4') %>
+	<% webm_fallback = Rails.root.join('public', 'background.webm') %>
+	<% mp4_fallback  = Rails.root.join('public', 'background.mp4') %>
+	<% poster_path = '/dji_fly_20250928_191658_0434_1759103042791_timed.jpg' %>
+
+	<% video_urls = [] %>
+	<% Dir.glob(Rails.root.join('public', 'videos', '*.{mp4,webm}')).each do |p| %>
+		<% video_urls << Pathname.new(p).relative_path_from(Rails.root.join('public')).to_s.prepend('/') %>
+	<% end %>
+	<%# fallback to root public/ if no videos in public/videos %>
+	<% if video_urls.empty? %>
+		<% Dir.glob(Rails.root.join('public', '*.{mp4,webm}')).each do |p| %>
+			<% video_urls << Pathname.new(p).relative_path_from(Rails.root.join('public')).to_s.prepend('/') %>
+		<% end %>
+	<% end %>
+
+	<% if video_urls.any? %>
+		<!-- Background video cycler (cycles through files listed in video_urls) -->
+		<video id="bg-video" class="fixed inset-0 filter blur-sm" autoplay muted playsinline poster="<%= poster_path %>" aria-hidden="true" style="z-index: -1; width:100vw; height:100vh; object-fit:cover; left:0; top:0;">
+			<!-- sources will be managed by JS cycler -->
+			<source id="bg-source" src="<%= video_urls.first %>" type="video/mp4">
+			<!-- Fallback image for very old browsers -->
+			<img src="<%= poster_path %>" alt="Background image">
+		</video>
+		<!-- subtle overlay to improve contrast -->
+		<div class="fixed inset-0 bg-black bg-opacity-25 pointer-events-none" aria-hidden="true" style="z-index: -1;"></div>
+		<script>
+		  // simple cycler: rotates through supplied URLs when a video ends
+		  (function(){
+		    var urls = <%= raw(video_urls.to_json) %>;
+		    var idx = 0;
+		    var video = document.getElementById('bg-video');
+		    var source = document.getElementById('bg-source');
+		    if (!video || !source || !urls.length) return;
+		    function setSource(i){
+		      source.src = urls[i];
+		      // update type based on extension
+		      source.type = urls[i].endsWith('.webm') ? 'video/webm' : 'video/mp4';
+		      video.load();
+		      // autoplay after brief delay to ensure load() does its job
+		      var p = video.play();
+		      if (p && p.catch) p.catch(function(){});
+		    }
+		    video.addEventListener('ended', function(){
+		      idx = (idx + 1) % urls.length;
+		      setSource(idx);
+		    }, {passive: true});
+		    // safety: rotate every 25s in case 'ended' doesn't fire reliably
+		    setInterval(function(){ idx = (idx + 1) % urls.length; setSource(idx); }, 25000);
+		  })();
+		</script>
+	<% else %>
+		<!-- Static full-bleed poster when video not available -->
+		<div class="fixed inset-0 bg-center bg-cover filter blur-sm" style="background-image: url('<%= poster_path %>'); z-index: -1;" aria-hidden="true"></div>
+		<!-- subtle overlay to improve contrast -->
+		<div class="fixed inset-0 bg-black bg-opacity-25 pointer-events-none" aria-hidden="true" style="z-index: -1;"></div>
+	<% end %>
+
+		<!-- Content container sits above the video and is perfectly centered -->
+		<div class="fixed inset-0 z-10 flex items-center justify-center p-6">
+			<div class="bg-white bg-opacity-80 rounded-xl shadow-lg p-8 max-w-xl text-center w-full">
+				<h1 class="text-4xl font-extrabold text-teal-700 mb-4">Lowcountry Drone Photography</h1>
+				<p class="text-lg text-gray-700 mb-6">Showcasing professional drone photography, videography, and aerial solutions for the Lowcountry region.</p>
+				<img src="/dji_fly_20250928_191658_0434_1759103042791_timed.jpg" alt="Showcase Drone Photo" class="mx-auto w-full max-w-lg rounded-xl shadow-lg mb-6" />
+				<img src="/icon.png" alt="Drone" class="mx-auto w-32 h-32 mb-4 rounded-full shadow-md" />
+				<a href="#contact" class="inline-block px-6 py-3 bg-teal-600 text-white font-semibold rounded-lg shadow hover:bg-teal-700 transition">Contact Us</a>
+				<%= render 'contacts/form' %>
+			</div>
+		</div>
 	</div>
-	<%= render 'contacts/form' %>
-	</div>
-</div>
