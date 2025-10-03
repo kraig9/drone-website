@@ -81,9 +81,12 @@
 		<div class="fixed inset-0 bg-black bg-opacity-25 pointer-events-none" aria-hidden="true" style="z-index: -1;"></div>
 	<% end %>
 
+						<!-- spacer so the video fills the initial viewport on most screens -->
+						<div class="min-h-screen"></div>
+
 						<section id="hero-section" class="relative z-10 w-full flex items-center justify-center hero-fade" style="min-height:85vh;">
-						  <div id="hero-card" class="mx-auto w-full max-w-3xl text-center p-10 rounded-2xl bg-black/40 backdrop-blur-md border border-white/10">
-						    <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 drop-shadow-lg">Lowcountry Drone Photography</h1>
+							<div id="hero-card" class="mx-auto w-full max-w-3xl text-center p-10 rounded-2xl bg-black/40 backdrop-blur-md">
+								<h1 class="text-4xl md:text-5xl font-extrabold text-teal-100 mb-4 drop-shadow-lg">Lowcountry Drone Photography</h1>
 						    <p class="text-lg md:text-xl text-gray-100 mb-6 max-w-3xl mx-auto">Professional drone photography, videography, and aerial solutions for the Lowcountry — cinematic visuals, reliable service.</p>
 						    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
 						      <button id="open-contact" class="px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-semibold rounded-lg shadow-lg">Contact Us</button>
@@ -118,5 +121,20 @@
 						  })();
 						</script>
 
-						<!-- Clean hero — no scroll/pin behavior; modal remains -->
+						<!-- Scroll indicator: clickable, visible initially and hides after first scroll -->
+						<div id="scroll-indicator" class="fixed left-1/2 bottom-8 transform -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-black/70 text-white shadow-lg cursor-pointer">
+						  <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 16.5c-.25 0-.5-.09-.71-.27l-5-4.5a1 1 0 111.42-1.42L12 13.67l4.29-3.36a1 1 0 011.42 1.42l-5 4.5c-.21.18-.46.27-.71.27z"/></svg>
+						  <span class="text-sm font-semibold">See info</span>
+						</div>
+						<script>
+						  (function(){
+						    var indicator = document.getElementById('scroll-indicator');
+						    var hero = document.getElementById('hero-section');
+						    if (!indicator || !hero) return;
+						    var hide = function(){ indicator.style.opacity = '0'; setTimeout(function(){ indicator.remove(); }, 260); window.removeEventListener('scroll', onFirstScroll); };
+						    var onFirstScroll = function(){ hide(); };
+						    window.addEventListener('scroll', onFirstScroll, {passive:true});
+						    indicator.addEventListener('click', function(){ hero.scrollIntoView({behavior:'smooth'}); hide(); });
+						  })();
+						</script>
 	</div>

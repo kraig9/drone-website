@@ -43,6 +43,10 @@
 #contact-modal { display: none; }
 #contact-modal.flex { display: flex; }
 
+/* Scroll indicator tweak */
+#scroll-indicator { transition: opacity 220ms ease, transform 300ms ease; }
+#scroll-indicator:hover { transform: translateY(-4px) scale(1.02); }
+
 /* bounce animation */
 @keyframes indicator-bounce {
 	0% { transform: translateX(-50%) translateY(0); }
