@@ -19,11 +19,19 @@
 
   <!-- Load Yellowtail from Google Fonts for the homepage title -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap">
+  <!-- Load Spinnaker for the hero description -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spinnaker&display=swap">
+  <!-- Load Proza Libre for body and smaller fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;500;600&display=swap">
 
   <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
   <!-- Immediate override to ensure hero title uses Yellowtail and white color -->
   <style>
     #hero-card h1.hero-title, #hero-section h1.hero-title { font-family: 'Yellowtail', cursive !important; color: #ffffff !important; }
+  /* hero description: Spinnaker and white */
+  #hero-card p.hero-desc, #hero-section p.hero-desc { font-family: 'Spinnaker', sans-serif !important; color: #ffffff !important; }
+  /* Smaller/default UI fonts: Proza Libre (do not override hero title/desc) */
+  body, p, button, input, select, textarea, a, li { font-family: 'Proza Libre', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
   </style>
   </head>
 
