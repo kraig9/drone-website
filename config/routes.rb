@@ -11,9 +11,11 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resources :contacts, only: [:create]
+  get "portfolio" => "portfolio#index", as: :portfolio
   
   namespace :admin do
     resources :contacts, only: [:index, :show, :destroy]
+  resources :portfolio_items
   end
 
   root "home#index"

@@ -10,3 +10,5 @@ storage/development.sqlite3-wal
 /tmp/
 /db/*.sqlite3
 public/videos
+storage/
+public/portfolio_images

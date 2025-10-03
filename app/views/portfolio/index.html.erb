@@ -1,0 +1,31 @@
+<section id="portfolio-section" class="w-full">
+  <h2 class="text-3xl font-semibold mb-6">Portfolio</h2>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+    <% @items.each do |item| %>
+      <div class="shadow rounded overflow-hidden bg-white">
+        <%= link_to(item.external_url || '#', target: (item.external_url ? '_blank' : nil), rel: (item.external_url ? 'noopener' : nil), class: 'block') do %>
+          <div class="aspect-square bg-gray-100 overflow-hidden">
+            <% if item.media.attached? %>
+              <% main = item.media.first %>
+              <% if main.image? %>
+                <%= image_tag main.variant(resize_to_fill: [600, 600]), alt: (item.alt.presence || item.title), class: 'w-full h-full object-cover' %>
+              <% else %>
+                <video class="w-full h-full object-cover" muted playsinline loop>
+                  <source src="<%= url_for(main) %>" type="video/mp4">
+                </video>
+              <% end %>
+            <% elsif item.image_filename.present? && File.exist?(Rails.root.join('public', 'portfolio_images', item.image_filename)) %>
+              <%= image_tag "/portfolio_images/#{item.image_filename}", alt: (item.alt.presence || item.title), class: 'w-full h-full object-cover' %>
+            <% else %>
+              <div class="w-full h-full flex items-center justify-center text-gray-500">Image missing</div>
+            <% end %>
+          </div>
+          <div class="p-3">
+            <h3 class="font-medium text-sm"><%= item.title %></h3>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>

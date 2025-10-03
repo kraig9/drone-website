@@ -1,0 +1,52 @@
+<%= form_with(model: [:admin, @item], local: true, html: { multipart: true }) do |form| %>
+  <% if @item.errors.any? %>
+    <div class="mb-4 text-red-600">
+      <p><%= pluralize(@item.errors.count, "error") %> prevented this item from saving:</p>
+      <ul>
+        <% @item.errors.full_messages.each do |m| %>
+          <li><%= m %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.text_field :title, class: 'mt-1 block w-full rounded border-gray-300 p-2' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.text_area :description, rows: 4, class: 'mt-1 block w-full rounded border-gray-300 p-2' %>
+  </div>
+
+  <div class="mb-3">
+  <%= form.label :media, 'Media files (images or short videos)', class: 'block text-sm font-medium text-gray-700' %>
+  <%= form.file_field :media, multiple: true, direct_upload: false, class: 'mt-1 block w-full' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :alt, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.text_field :alt, class: 'mt-1 block w-full rounded border-gray-300 p-2' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :external_url, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.text_field :external_url, class: 'mt-1 block w-full rounded border-gray-300 p-2' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :position, class: 'block text-sm font-medium text-gray-700' %>
+    <%= form.number_field :position, class: 'mt-1 block w-32 rounded border-gray-300 p-2' %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.check_box :featured %>
+    <%= form.label :featured, class: 'ml-2 text-sm' %>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <%= form.submit class: 'px-4 py-2 bg-teal-600 text-white rounded' %>
+    <%= link_to 'Back', admin_portfolio_items_path, class: 'px-4 py-2 bg-gray-200 rounded' %>
+  </div>
+<% end %>

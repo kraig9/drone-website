@@ -1,0 +1,26 @@
+<h1 class="text-2xl font-bold mb-4"><%= @item.title %></h1>
+
+<div class="mb-4">
+  <% if @item.media.attached? %>
+    <div class="flex gap-4 flex-wrap">
+      <% @item.media.each do |att| %>
+        <% if att.image? %>
+          <%= image_tag att.variant(resize_to_fill: [256,256]), class: 'w-64 h-64 object-cover' %>
+        <% else %>
+          <video class="w-64 h-64" controls muted>
+            <source src="<%= url_for(att) %>" type="video/mp4">
+          </video>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="w-64 h-64 bg-gray-100 flex items-center justify-center text-gray-500">No media attached</div>
+  <% end %>
+</div>
+
+<p class="text-sm text-gray-700"><%= @item.description %></p>
+
+<div class="mt-6">
+  <%= link_to 'Edit', edit_admin_portfolio_item_path(@item), class: 'px-3 py-2 bg-yellow-500 text-white rounded' %>
+  <%= link_to 'Back', admin_portfolio_items_path, class: 'px-3 py-2 bg-gray-200 rounded' %>
+</div>
