@@ -2,7 +2,7 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
-  config.hosts << "applying-jon-fda-grand.trycloudflare.com"
+  config.hosts << "freeze-continuously-weekends-cottage.trycloudflare.com"
 
 
   # Make code changes take effect immediately without server restart.

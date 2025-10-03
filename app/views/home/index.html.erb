@@ -18,38 +18,60 @@
 	<% end %>
 
 	<% if video_urls.any? %>
-		<!-- Background video cycler (cycles through files listed in video_urls) -->
+		<!-- Background video (single 'dream' video preferred) -->
 		<video id="bg-video" class="fixed inset-0 filter blur-sm" autoplay muted playsinline poster="<%= poster_path %>" aria-hidden="true" style="z-index: -1; width:100vw; height:100vh; object-fit:cover; left:0; top:0;">
-			<!-- sources will be managed by JS cycler -->
 			<source id="bg-source" src="<%= video_urls.first %>" type="video/mp4">
-			<!-- Fallback image for very old browsers -->
 			<img src="<%= poster_path %>" alt="Background image">
 		</video>
 		<!-- subtle overlay to improve contrast -->
 		<div class="fixed inset-0 bg-black bg-opacity-25 pointer-events-none" aria-hidden="true" style="z-index: -1;"></div>
 		<script>
-		  // simple cycler: rotates through supplied URLs when a video ends
 		  (function(){
 		    var urls = <%= raw(video_urls.to_json) %>;
-		    var idx = 0;
+		    // prefer a file with 'dream' in its filename
+		    var dream = urls.find(function(u){ return /dream/i.test(u); });
+		    var fallback = urls.find(function(u){ return /simple-edited-dock/i.test(u); }) || urls[0];
+		    var chosen = dream || fallback;
 		    var video = document.getElementById('bg-video');
 		    var source = document.getElementById('bg-source');
-		    if (!video || !source || !urls.length) return;
-		    function setSource(i){
-		      source.src = urls[i];
-		      // update type based on extension
-		      source.type = urls[i].endsWith('.webm') ? 'video/webm' : 'video/mp4';
-		      video.load();
-		      // autoplay after brief delay to ensure load() does its job
-		      var p = video.play();
-		      if (p && p.catch) p.catch(function(){});
-		    }
+		    if (!video || !source) return;
+		    source.src = chosen;
+		    source.type = chosen.endsWith('.webm') ? 'video/webm' : 'video/mp4';
+		    video.load();
+		    // play once (no loop)
+		    video.loop = false;
+		    var playPromise = video.play();
+		    if (playPromise && playPromise.catch) playPromise.catch(function(){});
+
 		    video.addEventListener('ended', function(){
-		      idx = (idx + 1) % urls.length;
-		      setSource(idx);
+		      try {
+		        // capture current frame to canvas and show as an image
+		        var canvas = document.createElement('canvas');
+		        canvas.width = video.videoWidth || window.innerWidth;
+		        canvas.height = video.videoHeight || window.innerHeight;
+		        var ctx = canvas.getContext('2d');
+		        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+		        var dataURL = canvas.toDataURL('image/jpeg');
+		        var img = document.createElement('img');
+		        img.src = dataURL;
+		        img.alt = 'Video thumbnail';
+				// ensure the captured thumbnail fills the viewport and sits behind the overlay
+				img.style.position = 'fixed';
+				img.style.left = '0';
+				img.style.top = '0';
+				img.style.width = '100vw';
+				img.style.height = '100vh';
+				img.style.objectFit = 'cover';
+				// overlay uses z-index -1, so put image behind it at -2
+				img.style.zIndex = '-2';
+		        // insert the image and remove video
+		        video.parentNode.insertBefore(img, video);
+		        video.parentNode.removeChild(video);
+		      } catch (e) {
+		        // fallback: leave poster visible
+		        console.log('could not capture frame', e);
+		      }
 		    }, {passive: true});
-		    // safety: rotate every 25s in case 'ended' doesn't fire reliably
-		    setInterval(function(){ idx = (idx + 1) % urls.length; setSource(idx); }, 25000);
 		  })();
 		</script>
 	<% else %>
