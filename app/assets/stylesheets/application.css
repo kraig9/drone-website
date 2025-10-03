@@ -44,8 +44,17 @@
 #contact-modal.flex { display: flex; }
 
 /* Scroll indicator tweak */
-#scroll-indicator { transition: opacity 220ms ease, transform 300ms ease; }
-#scroll-indicator:hover { transform: translateY(-4px) scale(1.02); }
+/* Scroll indicator: grey circular button with subtle pulse */
+/* Scroll indicator: translucent circular button with blur and high contrast */
+#scroll-indicator { transition: opacity 220ms ease, transform 200ms ease; }
+#scroll-indicator { width: 64px; height: 64px; padding: 0; border-radius: 9999px; justify-content: center; backdrop-filter: blur(6px); background: rgba(255,255,255,0.22); color: #0f172a; }
+#scroll-indicator .label { display: none; }
+#scroll-indicator .chev { width: 24px; height: 24px; }
+
+#keyframes pulse removed intentionally */
+#scroll-indicator.pulse { /* subtle scale animation instead of heavy pulse */ transform-origin: center; animation: pulse-scale 1600ms infinite ease-in-out; }
+@keyframes pulse-scale { 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
+#scroll-indicator:hover { transform: translateY(-6px); }
 
 /* bounce animation */
 @keyframes indicator-bounce {

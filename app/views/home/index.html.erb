@@ -122,19 +122,24 @@
 						</script>
 
 						<!-- Scroll indicator: clickable, visible initially and hides after first scroll -->
-						<div id="scroll-indicator" class="fixed left-1/2 bottom-8 transform -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-black/70 text-white shadow-lg cursor-pointer">
-						  <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 16.5c-.25 0-.5-.09-.71-.27l-5-4.5a1 1 0 111.42-1.42L12 13.67l4.29-3.36a1 1 0 011.42 1.42l-5 4.5c-.21.18-.46.27-.71.27z"/></svg>
-						  <span class="text-sm font-semibold">See info</span>
+						<div id="scroll-indicator" class="fixed left-1/2 transform -translate-x-1/2 z-50 flex items-center justify-center text-white shadow-lg pulse" role="button" tabindex="0" aria-label="Scroll to content" style="width:64px;height:64px;min-width:64px;min-height:64px;display:flex;align-items:center;justify-content:center;border-radius:9999px;background:rgba(255,255,255,0.22);backdrop-filter:blur(6px);color:#0f172a;opacity:1;bottom:12vh;">
+							<svg class="chev" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:24px;height:24px;fill:currentColor"><path d="M12 16.5c-.25 0-.5-.09-.71-.27l-5-4.5a1 1 0 111.42-1.42L12 13.67l4.29-3.36a1 1 0 011.42 1.42l-5 4.5c-.21.18-.46.27-.71.27z"/></svg>
 						</div>
-						<script>
-						  (function(){
-						    var indicator = document.getElementById('scroll-indicator');
-						    var hero = document.getElementById('hero-section');
-						    if (!indicator || !hero) return;
-						    var hide = function(){ indicator.style.opacity = '0'; setTimeout(function(){ indicator.remove(); }, 260); window.removeEventListener('scroll', onFirstScroll); };
-						    var onFirstScroll = function(){ hide(); };
-						    window.addEventListener('scroll', onFirstScroll, {passive:true});
-						    indicator.addEventListener('click', function(){ hero.scrollIntoView({behavior:'smooth'}); hide(); });
-						  })();
-						</script>
+<script>
+	(function(){
+		var indicator = document.getElementById('scroll-indicator');
+		var hero = document.getElementById('hero-section');
+		if (!indicator || !hero) return;
+			var show = function(){ indicator.style.transition = 'opacity 220ms ease'; indicator.style.opacity = '1'; indicator.style.pointerEvents = 'auto'; };
+			var hide = function(){ indicator.style.transition = 'opacity 220ms ease'; indicator.style.opacity = '0'; indicator.style.pointerEvents = 'none'; };
+			var onScrollToggle = function(){ if (window.scrollY === 0) show(); else hide(); };
+			window.addEventListener('scroll', onScrollToggle, {passive:true});
+			// run once
+			onScrollToggle();
+		var onClick = function(e){ e.preventDefault(); hero.scrollIntoView({behavior:'smooth'}); setTimeout(function(){ var focusable = hero.querySelector('button, a, input, textarea, select'); if (focusable) focusable.focus(); }, 500); hide(); };
+		var onKeydown = function(e){ if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); onClick(e); } };
+		indicator.addEventListener('click', onClick);
+		indicator.addEventListener('keydown', onKeydown);
+	})();
+</script>
 	</div>
