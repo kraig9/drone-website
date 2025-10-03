@@ -8,3 +8,51 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Hero overlay styles toggled when the card is pinned */
+#hero-card.pinned {
+	position: fixed;
+	z-index: 40;
+	width: calc(100% - 48px);
+	max-width: 720px;
+	background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.75) 60%);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+	/* mobile default: pinned to top with small offset */
+	top: 12px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+/* On medium and larger screens center the pinned hero vertically and horizontally */
+@media (min-width: 768px) {
+	/* no pinned behavior needed for new centered hero */
+	#hero-card { max-width: 900px; }
+}
+
+/* Ensure pinned hero is not constrained by parent and is centered */
+#hero-card.pinned { right: auto; margin: 0 auto; }
+
+/* Scroll indicator (centered at bottom) */
+/* Fade-in animation for hero */
+.hero-fade { animation: hero-fade 700ms ease both; }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Modal tweaks */
+#contact-modal { display: none; }
+#contact-modal.flex { display: flex; }
+
+/* bounce animation */
+@keyframes indicator-bounce {
+	0% { transform: translateX(-50%) translateY(0); }
+	50% { transform: translateX(-50%) translateY(6px); }
+	100% { transform: translateX(-50%) translateY(0); }
+}
+#scroll-indicator.bounce { animation: indicator-bounce 1.6s infinite ease-in-out; }
+
+/* hidden state */
+#scroll-indicator.hidden { opacity: 0; transform: translateX(-50%) translateY(8px); pointer-events: none; }
+
+/* default: let the video show through */
+#hero-card { background: transparent; }
