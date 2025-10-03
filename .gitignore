@@ -5,3 +5,7 @@ log/*
 storage/development.sqlite3
 storage/development.sqlite3-shm
 storage/development.sqlite3-wal
+# add to .gitignore
+/log/
+/tmp/
+/db/*.sqlite3
