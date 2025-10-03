@@ -1,3 +1,7 @@
 tmp/cache/bootsnap/compile-cache-iseq/b3/ad22f6c62ae301
 tmp/
 .keep
+log/*
+storage/development.sqlite3
+storage/development.sqlite3-shm
+storage/development.sqlite3-wal

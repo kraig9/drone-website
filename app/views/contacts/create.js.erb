@@ -1,0 +1,15 @@
+<% if @contact.errors.any? %>
+  // Replace modal with the returned HTML (which includes errors)
+  document.getElementById('contact-modal').outerHTML = `<%= j render 'contacts/form' %>`;
+<% else %>
+  // close modal and show a temporary success banner
+  document.getElementById('contact-modal').style.display = 'none';
+  var notice = document.createElement('div');
+  notice.className = 'fixed top-4 right-4 bg-green-600 text-white px-4 py-2 rounded shadow';
+  notice.textContent = 'Thanks — we\'ll be in touch soon.';
+  document.body.appendChild(notice);
+  setTimeout(function(){ notice.remove(); }, 5000);
+  // clear form if present
+  var form = document.querySelector('#contact-modal form');
+  if (form) form.reset();
+<% end %>

@@ -1,0 +1,8 @@
+New contact submission
+
+Name: <%= @contact.name %>
+Email: <%= @contact.email %>
+Received: <%= l(@contact.created_at, format: :long) %>
+
+Message:
+<%= @contact.message %>

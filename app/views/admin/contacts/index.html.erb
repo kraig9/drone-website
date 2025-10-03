@@ -1,0 +1,28 @@
+<div class="max-w-6xl mx-auto p-6">
+  <h1 class="text-2xl font-bold mb-4">Contacts</h1>
+  <table class="min-w-full bg-white">
+    <thead>
+      <tr>
+        <th class="px-4 py-2 text-left">ID</th>
+        <th class="px-4 py-2 text-left">Name</th>
+        <th class="px-4 py-2 text-left">Email</th>
+        <th class="px-4 py-2 text-left">Received</th>
+        <th class="px-4 py-2 text-left">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @contacts.each do |c| %>
+        <tr class="border-t">
+          <td class="px-4 py-2"><%= c.id %></td>
+          <td class="px-4 py-2"><%= c.name %></td>
+          <td class="px-4 py-2"><%= c.email %></td>
+          <td class="px-4 py-2"><%= l(c.created_at, format: :short) %></td>
+          <td class="px-4 py-2">
+            <%= link_to 'View', admin_contact_path(c), class: 'text-teal-600' %>
+            <%= link_to 'Delete', admin_contact_path(c), method: :delete, data: { confirm: 'Delete?' }, class: 'ml-2 text-red-600' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
