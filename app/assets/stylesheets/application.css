@@ -75,3 +75,12 @@
 
 /* Use Yellowtail for the hero title and make it white for contrast (higher specificity) */
 #hero-card h1.hero-title, #hero-section h1.hero-title { font-family: 'Yellowtail', cursive !important; color: #ffffff !important; }
+
+/* Business-focused tweaks */
+.bg-white\/6 { background-color: rgba(255,255,255,0.06); }
+#services h3 { color: #f8fafc; }
+#services p { color: #e6eef1; }
+#portfolio-preview img { border-radius: 6px; }
+#testimonials p { color: #e2e8f0; }
+#contact button { transition: transform 160ms ease, box-shadow 160ms ease; }
+#contact button:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(2,6,23,0.35); }

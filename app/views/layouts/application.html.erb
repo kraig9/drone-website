@@ -17,32 +17,39 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-  <!-- Load Yellowtail from Google Fonts for the homepage title -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap">
-  <!-- Load Spinnaker for the hero description -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spinnaker&display=swap">
-  <!-- Load Proza Libre for body and smaller fonts -->
+  <!-- Load Proza Libre for a professional, neutral UI -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Proza+Libre:wght@400;500;600&display=swap">
 
   <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
-  <!-- Immediate override to ensure hero title uses Yellowtail and white color -->
+  <!-- Minimal, neutral font overrides for a business look -->
   <style>
-    #hero-card h1.hero-title, #hero-section h1.hero-title { font-family: 'Yellowtail', cursive !important; color: #ffffff !important; }
-  /* hero description: Spinnaker and white */
-  #hero-card p.hero-desc, #hero-section p.hero-desc { font-family: 'Spinnaker', sans-serif !important; color: #ffffff !important; }
-  /* Smaller/default UI fonts: Proza Libre (do not override hero title/desc) */
-  body, p, button, input, select, textarea, a, li { font-family: 'Proza Libre', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    body, p, button, input, select, textarea, a, li { font-family: 'Proza Libre', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #0f172a; }
+    header.site-header { border-bottom: 1px solid rgba(15,23,42,0.06); background: rgba(255,255,255,0.02); }
+    header .brand { font-weight: 600; letter-spacing: 0.2px; color: #0f172a; }
+    header nav a { margin-left: 18px; color: #374151; text-decoration: none; }
+    header nav a:hover { color: #111827; text-decoration: underline; }
   </style>
   </head>
 
   <body>
-    <header class="container mx-auto mt-6 px-5">
-      <nav class="flex justify-end">
-        <%= link_to 'Portfolio', portfolio_path, class: 'text-sm text-gray-700 hover:underline' %>
-      </nav>
+    <header class="site-header">
+      <div class="container mx-auto px-5 py-4 flex items-center justify-between">
+        <div class="brand text-lg">
+          <%= link_to 'Lowcountry Drone', root_path, class: 'brand' %>
+        </div>
+        <nav class="hidden md:flex items-center">
+          <%= link_to 'Services', '#services', class: 'text-sm' %>
+          <%= link_to 'Portfolio', portfolio_path, class: 'text-sm' %>
+          <%= link_to 'About', about_path, class: 'text-sm' if respond_to?(:about_path) %>
+          <%= link_to 'Contact', '#contact', class: 'ml-4 px-3 py-2 bg-teal-500 text-white rounded-md text-sm' %>
+        </nav>
+        <div class="md:hidden">
+          <button aria-label="Open menu" class="text-sm text-gray-700">Menu</button>
+        </div>
+      </div>
     </header>
 
-    <main class="container mx-auto mt-6 px-5 flex">
+    <main class="container mx-auto mt-6 px-5">
       <%= yield %>
     </main>
   </body>
